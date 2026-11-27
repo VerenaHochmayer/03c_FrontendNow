@@ -1,14 +1,20 @@
 import type { LocationQueryRaw } from 'vue-router'
 import type { Session } from '~/types/conference'
 
-export const FILTER_KEYS = ['day', 'time', 'room', 'track', 'level', 'speaker'] as const
+export const FILTER_KEYS = ['day', 'time', 'at', 'room', 'track', 'level', 'speaker'] as const
 export type FilterKey = typeof FILTER_KEYS[number]
 export type SessionFilters = Record<FilterKey, string | undefined>
+
+// Gültige Uhrzeit im Format HH:MM (00:00–23:59)
+const TIME_PATTERN = /^([01]\d|2[0-3]):[0-5]\d$/
 
 // Prüft pro Kriterium, ob eine Session zum gewählten Wert passt
 const matchers: Record<FilterKey, (session: Session, value: string) => boolean> = {
   day: (session, value) => session.day === value,
   time: (session, value) => session.startTime === value,
+  // läuft um X: halboffenes Intervall [Start, Ende), um 10:45 ist eine Session bis 10:45 vorbei.
+  // Textvergleich reicht, weil Daten und URL-Wert immer das Format HH:MM haben.
+  at: (session, value) => session.startTime <= value && value < session.endTime,
   room: (session, value) => session.roomId === value,
   track: (session, value) => session.trackId === value,
   level: (session, value) => session.level === value,
@@ -35,16 +41,22 @@ export function useSessionFilter(sessions: MaybeRefOrGetter<readonly Session[]>)
     isActive.value = true
   })
 
-  // Nur Werte zulassen, die im Datensatz vorkommen (z. B. kein ?track=gibt-es-nicht)
-  const allowedValues = computed<Record<FilterKey, Set<string>>>(() => {
+  // Nur gültige Werte zulassen (z. B. kein ?track=gibt-es-nicht oder ?at=25:00)
+  const isAllowed = computed<Record<FilterKey, (value: string) => boolean>>(() => {
     const options = filterOptions.value
+    // Macht aus einer Liste erlaubter Werte eine Prüffunktion
+    const oneOf = (values: Iterable<string>) => {
+      const set = new Set(values)
+      return (value: string) => set.has(value)
+    }
     return {
-      day: new Set(options.days),
-      time: new Set(options.timeSlots),
-      room: new Set(options.rooms.map(room => room.id)),
-      track: new Set(options.tracks.map(track => track.id)),
-      level: new Set(options.levels),
-      speaker: new Set(options.speakers.map(speaker => speaker.id)),
+      day: oneOf(options.days),
+      time: oneOf(options.timeSlots),
+      at: value => TIME_PATTERN.test(value),
+      room: oneOf(options.rooms.map(room => room.id)),
+      track: oneOf(options.tracks.map(track => track.id)),
+      level: oneOf(options.levels),
+      speaker: oneOf(options.speakers.map(speaker => speaker.id)),
     }
   })
 
@@ -52,7 +64,7 @@ export function useSessionFilter(sessions: MaybeRefOrGetter<readonly Session[]>)
     const result = {} as SessionFilters
     for (const key of FILTER_KEYS) {
       const value = route.query[key]
-      result[key] = isActive.value && typeof value === 'string' && allowedValues.value[key].has(value)
+      result[key] = isActive.value && typeof value === 'string' && isAllowed.value[key](value)
         ? value
         : undefined
     }
