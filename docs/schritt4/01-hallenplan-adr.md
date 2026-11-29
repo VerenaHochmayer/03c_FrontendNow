@@ -19,7 +19,7 @@ vorgesehen. Deshalb halten wir ihn in diesem eigenen ADR fest.
 
 **Abgrenzung zu Aufgabe A:** Der Hallenplan ist **nicht Teil von A**. A ist der Filter
 „Läuft um“. Der Hallenplan ist eine Weiterentwicklung, die aus dem Raumplan entstanden
-ist (siehe AI-LOG Hochmayer, Einträge 6 und 7).
+ist (siehe AI-LOG Steuernagel, Einträge 1 und 2).
 
 ## Optionen
 
