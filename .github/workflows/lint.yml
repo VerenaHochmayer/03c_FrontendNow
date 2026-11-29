@@ -13,11 +13,14 @@ jobs:
   lint:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-node@v4
+      # Node 24 bringt npm 11 mit, wie lokal. Mit Node 22 (npm 10) bricht npm ci ab,
+      # weil npm 10 den mit npm 11 erzeugten package-lock.json anders liest
+      # („Missing: crossws@0.4.17 from lock file“).
+      - uses: actions/setup-node@v5
         with:
-          node-version: 22
+          node-version: 24
           cache: npm
 
       # npm ci führt postinstall aus: nuxt prepare erzeugt .nuxt/eslint.config.mjs,
