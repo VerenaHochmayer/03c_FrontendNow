@@ -52,7 +52,7 @@ src/                        # Quellcode
 ├── components/
 │   ├── base/               # generische Bausteine (BaseTag …)
 │   ├── layout/             # Seitengerüst (LayoutHeader, LayoutNavigation …)
-│   └── features/           # sessions/, speakers/, my-program/
+│   └── features/           # sessions/, speakers/, my-program/, rooms/
 ├── composables/            # Logik, z. B. useConferenceData()
 ├── layouts/                # default.vue
 ├── pages/                  # Routen
@@ -78,10 +78,11 @@ Jede Route hat eine eigene Rendering-Strategie, festgelegt in `routeRules` in de
 | `/sessions` (Übersicht mit Filtern) | SSG, Filter wirken im Browser |
 | `/sessions/[id]` (Infokarte Event) | SSG |
 | `/speakers`, `/speakers/[id]` | SSG |
+| `/hallenplan`, `/hallenplan/[id]` | SSG ([Hallenplan-ADR](docs/schritt4/01-hallenplan-adr.md)) |
 | `/mein-programm` | CSR (Daten nur im `localStorage`) |
 
 **Session-Übersicht:** Die Seite wird beim Build einmal mit allen 20 Sessions als
-HTML erzeugt. Die Filter (Tag, Uhrzeit, Raum, Track, Level, Speaker, UND-verknüpft)
+HTML erzeugt. Die Filter (Tag, Läuft um, Raum, Track, Level, Speaker, UND-verknüpft)
 laufen über `useSessionFilter()` im Browser und funktionieren dadurch sofort und
 auch offline. Der Filterzustand steht in der URL, z. B.
 `/sessions?day=2026-09-16&level=Fortgeschritten`, sodass gefilterte Ansichten
@@ -100,3 +101,7 @@ Mit `npm run generate` entstehen alle Seiten als statische Dateien in `.output/p
 
 **Schritt 2**
 - [Rendering-ADR](docs/schritt2/01-rendering-strategie-adr.md)
+
+**Schritt 4**
+- [Hallenplan-ADR](docs/schritt4/01-hallenplan-adr.md)
+- [AI-LOG Hochmayer](docs/schritt4/AI-LOG-Hochmayer.md)

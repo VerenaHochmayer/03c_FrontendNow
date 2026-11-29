@@ -16,14 +16,6 @@ const { filters, filteredSessions, activeCount, setFilter, resetFilters } = useS
       @reset="resetFilters"
     />
 
-    <SessionsRoomPlan
-      class="mt-6"
-      :selected-room="filters.room"
-      :day="filters.day"
-      :at="filters.at"
-      @update="setFilter"
-    />
-
     <p class="mt-6 text-sm text-muted" aria-live="polite">
       {{ filteredSessions.length }} von {{ sessions.length }} Sessions
     </p>

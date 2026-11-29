@@ -69,6 +69,8 @@ export function useConferenceData() {
       session.speakerIds.map(getSpeaker).filter(speaker => speaker !== undefined),
     getSessionsBySpeaker: (speakerId: string) =>
       index.value.sessions.filter(s => s.speakerIds.includes(speakerId)),
+    getSessionsByRoom: (roomId: string) =>
+      index.value.sessions.filter(s => s.roomId === roomId),
     getSessionsByDay: (day: string) =>
       index.value.sessions.filter(s => s.day === day),
     // Für „Mein Programm“: IDs auflösen, unbekannte IDs verwerfen, nach Tag/Uhrzeit sortieren

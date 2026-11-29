@@ -10,7 +10,7 @@ const TIME_PATTERN = /^([01]\d|2[0-3]):[0-5]\d$/
 
 // Läuft die Session um X? Halboffenes Intervall [Start, Ende): um 10:45 ist eine Session bis 10:45 vorbei.
 // Textvergleich reicht, weil Daten und URL-Wert immer das Format HH:MM haben.
-export function isRunningAt(session: Session, time: string) {
+function isRunningAt(session: Session, time: string) {
   return session.startTime <= time && time < session.endTime
 }
 

@@ -58,7 +58,7 @@ export default defineNuxtConfig({
       ignoreURLParametersMatching: [
         /^utm_/,
         /^fbclid$/,
-        /^(day|time|room|track|level|speaker)$/,
+        /^(day|at|room|track|level|speaker)$/,
         /^_b$/,
       ],
 
@@ -109,6 +109,8 @@ export default defineNuxtConfig({
     '/sessions': { prerender: true }, // SSG, Filter wirken im Browser
     '/sessions/**': { prerender: true }, // SSG, ISR als Ausbaupfad
     '/speakers/**': { prerender: true }, // SSG
+    '/hallenplan': { prerender: true }, // SSG
+    '/hallenplan/**': { prerender: true }, // SSG, wie die Speaker-Profile
     '/mein-programm': { ssr: false }, // CSR, Daten nur im localStorage
   },
   // Ladehinweis für CSR-Seiten statt eines leeren Zustands (siehe Rendering-ADR)

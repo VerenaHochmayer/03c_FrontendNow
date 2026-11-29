@@ -2,6 +2,7 @@
 const links = [
   { to: '/sessions', label: 'Programm' },
   { to: '/speakers', label: 'Speaker' },
+  { to: '/hallenplan', label: 'Hallenplan' },
   { to: '/mein-programm', label: 'Mein Programm' },
 ]
 
@@ -13,8 +14,9 @@ const isActive = (path: string) => route.path === path || route.path.startsWith(
 
 <template>
   <nav aria-label="Hauptnavigation">
-    <ul class="flex gap-4 font-heading text-sm">
-      <li v-for="link in links" :key="link.to">
+    <!-- Mit vier Menüpunkten am Handy umbrechen, statt Menüpunkte zweizeilig zu zeigen -->
+    <ul class="flex flex-wrap gap-x-4 gap-y-1 font-heading text-sm">
+      <li v-for="link in links" :key="link.to" class="whitespace-nowrap">
         <NuxtLink
           :to="link.to"
           :aria-current="isActive(link.to) ? 'page' : undefined"
