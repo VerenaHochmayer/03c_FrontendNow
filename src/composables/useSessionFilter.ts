@@ -1,20 +1,23 @@
 import type { LocationQueryRaw } from 'vue-router'
 import type { Session } from '~/types/conference'
 
-export const FILTER_KEYS = ['day', 'time', 'at', 'room', 'track', 'level', 'speaker'] as const
+export const FILTER_KEYS = ['day', 'at', 'room', 'track', 'level', 'speaker'] as const
 export type FilterKey = typeof FILTER_KEYS[number]
 export type SessionFilters = Record<FilterKey, string | undefined>
 
 // Gültige Uhrzeit im Format HH:MM (00:00–23:59)
 const TIME_PATTERN = /^([01]\d|2[0-3]):[0-5]\d$/
 
+// Läuft die Session um X? Halboffenes Intervall [Start, Ende): um 10:45 ist eine Session bis 10:45 vorbei.
+// Textvergleich reicht, weil Daten und URL-Wert immer das Format HH:MM haben.
+export function isRunningAt(session: Session, time: string) {
+  return session.startTime <= time && time < session.endTime
+}
+
 // Prüft pro Kriterium, ob eine Session zum gewählten Wert passt
 const matchers: Record<FilterKey, (session: Session, value: string) => boolean> = {
   day: (session, value) => session.day === value,
-  time: (session, value) => session.startTime === value,
-  // läuft um X: halboffenes Intervall [Start, Ende), um 10:45 ist eine Session bis 10:45 vorbei.
-  // Textvergleich reicht, weil Daten und URL-Wert immer das Format HH:MM haben.
-  at: (session, value) => session.startTime <= value && value < session.endTime,
+  at: (session, value) => isRunningAt(session, value),
   room: (session, value) => session.roomId === value,
   track: (session, value) => session.trackId === value,
   level: (session, value) => session.level === value,
@@ -22,7 +25,7 @@ const matchers: Record<FilterKey, (session: Session, value: string) => boolean> 
 }
 
 /**
- * Filtert eine Liste von Sessions nach Tag, Uhrzeit, Raum, Track, Level und Speaker.
+ * Filtert eine Liste von Sessions nach Tag, laufender Uhrzeit, Raum, Track, Level und Speaker.
  * Alle gesetzten Filter werden UND-verknüpft. Der Filterzustand steht in der URL-Query,
  * damit gefilterte Ansichten teilbar sind und „Mein Programm“ unberührt bleibt.
  *
@@ -51,7 +54,6 @@ export function useSessionFilter(sessions: MaybeRefOrGetter<readonly Session[]>)
     }
     return {
       day: oneOf(options.days),
-      time: oneOf(options.timeSlots),
       at: value => TIME_PATTERN.test(value),
       room: oneOf(options.rooms.map(room => room.id)),
       track: oneOf(options.tracks.map(track => track.id)),

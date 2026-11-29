@@ -31,7 +31,6 @@ const index = computed(() => {
     speakersById: new Map(data.speakers.map(s => [s.id, s])),
     tracksById: new Map(data.tracks.map(t => [t.id, t])),
     roomsById: new Map(data.rooms.map(r => [r.id, r])),
-    timeSlots: [...new Set(data.sessions.map(s => s.startTime))].sort(),
   }
 })
 
@@ -50,15 +49,13 @@ export function useConferenceData() {
     rooms: computed(() => source.value.rooms),
     speakers: computed(() => source.value.speakers),
     sessions: computed(() => index.value.sessions),
-    timeSlots: computed(() => index.value.timeSlots),
 
-    // Auswahllisten für die Filter (Raum, Tag, Track, Level, Uhrzeit, Speaker)
+    // Auswahllisten für die Filter (Raum, Tag, Track, Level, Speaker)
     filterOptions: computed(() => ({
       days: source.value.conference.dates,
       rooms: source.value.rooms,
       tracks: source.value.tracks,
       levels: LEVELS.filter(level => index.value.sessions.some(s => s.level === level)),
-      timeSlots: index.value.timeSlots,
       speakers: [...source.value.speakers].sort((a, b) => a.name.localeCompare(b.name, 'de')),
     })),
 
