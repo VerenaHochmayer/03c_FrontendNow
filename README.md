@@ -100,3 +100,29 @@ Mit `npm run generate` entstehen alle Seiten als statische Dateien in `.output/p
 
 **Schritt 2**
 - [Rendering-ADR](docs/schritt2/01-rendering-strategie-adr.md)
+
+## AI-Reflexion
+
+### Verena Hochmayer
+
+**i. Was hat mich beim AI-Einsatz am meisten überrascht?**
+
+Am meisten überrascht hat mich, dass die wichtigsten Fehler nicht der Linter gefunden hat, sondern mein Test im Browser. Der AI-Code für das Feld „Läuft um“ war fehlerfrei laut ESLint und `tsc`, trotzdem war die Uhrzeit neben dem Button „Jetzt“ abgeschnitten, und nach „Jetzt“ sprang die Auswahl in :07, :22, :37 statt in Viertelstunden. Beim Testen ist mir auch aufgefallen, dass die zwei Felder „Uhrzeit“ und „Läuft um“ nebeneinander verwirren. Positiv überrascht hat mich, dass die Entscheidung für den Raumplan aus `<button>`-Elementen statt aus einem SVG nicht aus generiertem Code kam, sondern aus einer Theoriefrage zur Tastaturbedienung, die ich vorher beantworten musste.
+
+**ii. Eine Stelle, an der ich einen AI-Vorschlag abgelehnt oder stark verändert habe**
+
+Für den Filter „Läuft um“ hat die AI vorgeschlagen, Uhrzeiten vor dem Vergleich in Minuten umzurechnen (`9:00` → 540), weil ein Textvergleich bei `"9:00"` falsch rechnet. Das habe ich abgelehnt. Auslöser war mein eigener Test in der Konsole (`"9:00" < "10:15"` ergibt `false`) und der Blick in die Daten: Alle Zeiten haben dort das Format `HH:MM` mit führender Null, und der Wert aus der URL wird über `TIME_PATTERN` nur in diesem Format angenommen. Damit reicht der direkte Textvergleich `startTime <= X < endTime`, und der Code bleibt kürzer. An einer anderen Stelle ist die AI von meinem Prompt abgewichen (`allowedValues` wurde zu `isAllowed`). Das habe ich nur übernommen, weil es begründet war und mir vor der Umsetzung gezeigt wurde.
+
+**iii. Wo würde ich AI künftig bewusst nicht einsetzen?**
+
+Bei Gestaltungsentscheidungen. Den Grundriss für den Raumplan habe ich selbst gezeichnet (`docs/schritt4/raumplan-entwurf.png`). Die Daten enthalten nur Name und Kapazität der Räume, nicht ihre Lage. Eine AI müsste die Anordnung also erfinden. Was weggelassen wird, wie groß der Hauptsaal im Vergleich zu Saal C wirkt und wie der Plan am Handy lesbar bleibt, sind Entscheidungen, die ich aus meinem Design-Wissen treffen will und für die ich gegenüber dem Team geradestehen kann. Die AI hat danach nur die Logik umgesetzt: Auswahl, Tastatur und Filter.
+
+### Luca Steuernagel
+
+**i. Was hat mich beim AI-Einsatz am meisten überrascht?**
+
+**ii. Eine Stelle, an der ich einen AI-Vorschlag abgelehnt oder stark verändert habe**
+
+**iii. Wo würde ich AI künftig bewusst nicht einsetzen?**
+
+### Gemeinsame Schlussbemerkung
