@@ -7,9 +7,11 @@
     "dev": "nuxt dev",
     "generate": "nuxt generate",
     "preview": "nuxt preview",
-    "postinstall": "nuxt prepare",
+    "postinstall": "nuxt prepare && simple-git-hooks",
     "lint": "eslint .",
-    "lint:fix": "eslint . --fix"
+    "lint:fix": "eslint . --fix",
+    "typecheck": "nuxi typecheck",
+    "check": "npm run lint && npm run typecheck"
   },
   "dependencies": {
     "@nuxt/cli": "^4.0.3",
@@ -22,6 +24,12 @@
   "devDependencies": {
     "@nuxt/eslint": "^1.17.0",
     "@vite-pwa/nuxt": "^1.1.1",
-    "eslint": "^10.12.0"
+    "eslint": "^10.12.0",
+    "simple-git-hooks": "^2.14.0",
+    "typescript": "^6.0.3",
+    "vue-tsc": "^3.3.14"
+  },
+  "simple-git-hooks": {
+    "pre-commit": "npm run check"
   }
 }

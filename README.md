@@ -43,6 +43,8 @@ npm run dev
 | `npm run preview` | Produktions-Build lokal ansehen |
 | `npm run lint` | Code mit ESLint prüfen |
 | `npm run lint:fix` | ESLint-Probleme automatisch beheben, soweit möglich |
+| `npm run typecheck` | Typprüfung inkl. `.vue`-Dateien (`vue-tsc`) |
+| `npm run check` | ESLint + Typprüfung, läuft auch als Pre-Commit-Hook und in der CI |
 
 ## Projektstruktur
 

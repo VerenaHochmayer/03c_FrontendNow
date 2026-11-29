@@ -23,7 +23,8 @@ const days = computed(() =>
 )
 
 // Spalte im Raster: 1 = Uhrzeit, ab 2 = Räume in Datensatz-Reihenfolge
-const roomColumn = (roomId: string) => rooms.value.findIndex(room => room.id === roomId) + 2
+const FIRST_ROOM_COLUMN = 2
+const roomColumn = (roomId: string) => rooms.value.findIndex(room => room.id === roomId) + FIRST_ROOM_COLUMN
 </script>
 
 <template>

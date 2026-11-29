@@ -1,6 +1,12 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 import tailwindcss from "@tailwindcss/vite";
 
+// Benannte Werte statt Magic Numbers (Lint-Regel no-magic-numbers, siehe eslint.config.mjs)
+// Status 0 = undurchsichtige Antwort (opaque), 200 = OK: beide dürfen in den Cache
+const HTTP_OK = 200
+const CACHEABLE_STATUSES = [0, HTTP_OK]
+const ONE_YEAR_IN_SECONDS = 31_536_000 // 365 Tage
+
 export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
   devtools: { enabled: true },
@@ -73,7 +79,7 @@ export default defineNuxtConfig({
           handler: 'StaleWhileRevalidate',
           options: {
             cacheName: 'google-fonts-stylesheets',
-            cacheableResponse: { statuses: [0, 200] },
+            cacheableResponse: { statuses: CACHEABLE_STATUSES },
           },
         },
         // Konzept B, Fonts: Schriftdateien ändern sich nie
@@ -83,10 +89,10 @@ export default defineNuxtConfig({
           handler: 'CacheFirst',
           options: {
             cacheName: 'google-fonts-webfonts',
-            cacheableResponse: { statuses: [0, 200] },
+            cacheableResponse: { statuses: CACHEABLE_STATUSES },
             expiration: {
               maxEntries: 30,
-              maxAgeSeconds: 60 * 60 * 24 * 365, // 1 Jahr
+              maxAgeSeconds: ONE_YEAR_IN_SECONDS,
             },
           },
         },

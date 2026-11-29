@@ -1,0 +1,31 @@
+# Qualitäts-Gate in der CI (Schritt 4, Aufgabe B)
+# Gleiche Prüfung wie der Pre-Commit-Hook (npm run check): ESLint + Typprüfung.
+# Fängt Commits ab, bei denen der Hook lokal übersprungen wurde (z. B. git commit --no-verify).
+# Ein Fehler lässt den Job scheitern, der Commit wird auf GitHub rot markiert.
+name: Lint
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      # npm ci führt postinstall aus: nuxt prepare erzeugt .nuxt/eslint.config.mjs,
+      # das unsere eslint.config.mjs importiert
+      - run: npm ci
+
+      - name: ESLint
+        run: npm run lint
+
+      - name: Typprüfung (vue-tsc)
+        run: npm run typecheck

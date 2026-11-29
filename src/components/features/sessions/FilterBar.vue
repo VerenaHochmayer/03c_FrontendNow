@@ -25,12 +25,14 @@ const fields = computed(() => {
 // min="00:00" im Template legt den Startpunkt der Schritte fest, sonst rechnet der Browser
 // die Schritte ab dem aktuellen Wert (nach „Jetzt“ z. B. :07, :22, :37, :52 statt :00, :15, :30, :45)
 const QUARTER_HOUR_IN_SECONDS = 900
+// Uhrzeit und Datum zweistellig mit führender Null (09:05, 2026-09-05)
+const TWO_DIGITS = 2
 const atId = useId()
 
 // „Jetzt“: aktuelle lokale Uhrzeit setzen, den Tag nur an einem Konferenztag
 function setNow() {
   const now = new Date()
-  const pad = (value: number) => String(value).padStart(2, '0')
+  const pad = (value: number) => String(value).padStart(TWO_DIGITS, '0')
   const today = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`
   emit('update', 'at', `${pad(now.getHours())}:${pad(now.getMinutes())}`)
   if (filterOptions.value.days.includes(today)) emit('update', 'day', today)
