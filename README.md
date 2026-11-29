@@ -127,9 +127,25 @@ Bei Gestaltungsentscheidungen. Den Grundriss für den Raumplan habe ich selbst g
 ### Luca Steuernagel
 
 **i. Was hat mich beim AI-Einsatz am meisten überrascht?**
+Wie viele kleine Fehler AI dann doch wieder macht. Gerade bei der Einrichtung vom Lint Gate gab es einen Fehler, der
+erst aufgefallen ist, als ich das Repository noch mal im Browser angeschaut habe. Obwohl Claude Tests gelaufen hat und auch
+die Testcases angeblich erfolgreich waren.
 
 **ii. Eine Stelle, an der ich einen AI-Vorschlag abgelehnt oder stark verändert habe**
+Ich glaub das gabs hauptsächlich in Design Entscheidungen, weil ich gewisse Gestaltungsoptionen nicht schön fand.
+Da ich wenig Erfahrung in Progressive Web Entwicklung habe und wir nicht so wirklich die Zeit haben, und das alles beizubringen, 
+bin ich sehr darauf angewiesen zu vertrauen, dass das, was Claude AI macht, 
+schon grundlegend richtig ist.
 
 **iii. Wo würde ich AI künftig bewusst nicht einsetzen?**
+Theoretisch bei allem, was einen kreativen Schaffungsprozess voraussetzt, insbesondere bei Gestaltung und Design. Ich fine programmieren ohne AI auch so viel cooler.
+Kommt halt drauf an wie viel Zeit man hat.
 
 ### Gemeinsame Schlussbemerkung
+
+Einig sind wir uns, dass AI bei Gestaltung und Design nicht entscheiden soll. Der Grundriss des Raumplans ist 
+deshalb bewusst von Hand entstanden. Ebenso haben wir beide erlebt, dass grüne automatische Prüfungen nicht reichen: 
+Bei Verena hat erst der Test im Browser das abgeschnittene Uhrzeit-Feld gezeigt, bei Luca erst der Blick auf GitHub 
+die fehlgeschlagene CI, obwohl lokal alle Tests durchliefen. 
+Unterschiedlich ist, wie weit wir der AI vertrauen: Verena prüft Vorschläge mit eigenen Tests und lehnt sie auch ab, 
+Luca verlässt sich bei Themen ohne eigene Erfahrung wie der PWA stärker darauf, dass der Vorschlag grundsätzlich stimmt.
