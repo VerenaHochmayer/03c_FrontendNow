@@ -1,10 +1,26 @@
 <script setup lang="ts">
-import type { FilterKey } from '~/composables/useSessionFilter'
+import { isRunningAt, type FilterKey } from '~/composables/useSessionFilter'
 
-const props = defineProps<{ selectedRoom: string | undefined }>()
+const props = defineProps<{
+  selectedRoom: string | undefined
+  day: string | undefined
+  at: string | undefined
+}>()
 const emit = defineEmits<{ update: [key: FilterKey, value: string | undefined] }>()
 
-const { filterOptions } = useConferenceData()
+const { filterOptions, sessions } = useConferenceData()
+
+// Raum-ID → Session, die am gewählten Tag zur gewählten Uhrzeit läuft.
+// Nutzt alle Sessions, nicht die gefilterten: Der Raum-Filter soll die anderen Räume nicht leeren.
+const runningByRoom = computed(() => {
+  const { day, at } = props
+  if (!day || !at) return undefined
+  return new Map(
+    sessions.value
+      .filter(session => session.day === day && isRunningAt(session, at))
+      .map(session => [session.roomId, session]),
+  )
+})
 
 // Reihenfolge der Räume von links nach rechts wie im Entwurf (docs/schritt4/raumplan-entwurf.png)
 const ROOM_ORDER = ['room-a', 'room-b', 'main-hall', 'room-c']
@@ -38,14 +54,17 @@ function toggleRoom(roomId: string) {
         v-for="room in rooms"
         :key="room.id"
         type="button"
-        class="py-8 text-center text-sm sm:text-base"
+        class="px-2 py-8 text-center text-sm sm:text-base"
         :class="room.id === selectedRoom
           ? 'bg-accent-primary text-on-accent'
           : 'bg-surface-raised text-primary'"
         :aria-pressed="room.id === selectedRoom"
         @click="toggleRoom(room.id)"
       >
-        {{ room.name }}
+        <span class="block">{{ room.name }}</span>
+        <span v-if="runningByRoom" class="mt-1 block font-body text-xs">
+          {{ runningByRoom.get(room.id)?.title ?? 'frei' }}
+        </span>
       </button>
     </div>
   </section>
