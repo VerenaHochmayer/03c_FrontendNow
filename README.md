@@ -107,6 +107,26 @@ Mit `npm run generate` entstehen alle Seiten als statische Dateien in `.output/p
 **Schritt 4**
 - [Hallenplan-ADR](docs/schritt4/01-hallenplan-adr.md)
 - [AI-LOG Hochmayer](docs/schritt4/AI-LOG-Hochmayer.md)
+- [AI-LOG Steuernagel](docs/schritt4/AI-LOG-Steuernagel.md)
+
+## Hinweis zur Commit-Historie
+
+Die folgenden 10 Commits vom 27. und 29.11.2026 stehen in der Historie unter dem
+Autor „Your Name“, weil Git auf dem verwendeten Rechner noch nicht mit Namen
+eingerichtet war. Sie stammen alle von **Verena Hochmayer** (Aufgabe A und ihr AI-LOG):
+
+| Commit | Nachricht |
+|---|---|
+| `e2acfc3` | A: Filter 'läuft um' (at) in useSessionFilter |
+| `fbbb9cc` | docs: AI-LOG Schritt 4 Hochmayer (Einträge 1-2) |
+| `126ffdc` | A: Komponente RoomPlan (Raumplan als Raum-Filter) |
+| `e849f40` | docs: Raumplan-Entwurf und AI-LOG Eintrag 3 |
+| `cb80909` | A: Uhrzeit-Feld 'Läuft um' in der FilterBar |
+| `68b74bd` | docs: AI-LOG Eintrag 4 |
+| `569b5b9` | A: alten Uhrzeit-Filter entfernen, isRunningAt zentral |
+| `202b43b` | A: Jetzt-Button, laufende Session im Raumplan, Raumplan auf Programm-Seite |
+| `ed88f8f` | docs: AI-LOG Eintrag 5, Prüfmethode Eintrag 3 nachgetragen |
+| `82bacc1` | docs: AI-Reflexion Hochmayer im README |
 
 ## AI-Reflexion
 
